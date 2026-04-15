@@ -8,7 +8,7 @@ const CATEGORIES = ["all", "Electronics", "Wallet/Purse", "Keys", "Documents", "
 export default function Home() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({ type: "all", category: "all", search: "", status: "open" });
+  const [filters, setFilters] = useState({ type: "lost", category: "all", search: "", status: "open" });
 
   useEffect(() => {
     fetchItems();
@@ -85,13 +85,13 @@ export default function Home() {
             <div className="filter-group">
               <span className="filter-label">Type</span>
               <div className="filter-tabs">
-                {["all", "lost", "found"].map((t) => (
+                {["lost", "found", "all"].map((t) => (
                   <button
                     key={t}
                     onClick={() => setFilters((f) => ({ ...f, type: t }))}
                     className={`filter-tab ${filters.type === t ? "active" : ""} ${t !== "all" ? `tab-${t}` : ""}`}
                   >
-                    {t === "all" ? "All Items" : t === "lost" ? "Lost" : "Found"}
+                    {t === "lost" ? "Lost" : t === "found" ? "Found" : "All Items"}
                   </button>
                 ))}
               </div>
