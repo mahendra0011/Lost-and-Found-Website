@@ -85,7 +85,7 @@ export default function Home() {
             <div className="filter-group">
               <span className="filter-label">Type</span>
               <div className="filter-tabs">
-                {["lost", "found", "all"].map((t) => (
+                {["all", "lost", "found"].map((t) => (
                   <button
                     key={t}
                     onClick={() => setFilters((f) => ({ ...f, type: t }))}
