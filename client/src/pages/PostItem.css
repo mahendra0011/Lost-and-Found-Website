@@ -176,8 +176,25 @@
 }
 
 @media (max-width: 640px) {
-  .post-form { padding: 24px; }
+  .post-page { padding: 24px 0 60px; }
+  .post-header { margin-bottom: 28px; }
+  .post-header h1 { font-size: 28px; }
+  .post-header p { font-size: 14px; }
+  
+  .post-form { 
+    padding: 20px; 
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  
   .form-grid { grid-template-columns: 1fr; }
   .form-group.span-2 { grid-column: span 1; }
-  .type-selector { grid-template-columns: 1fr; }
+  .type-selector { grid-template-columns: 1fr; gap: 12px; }
+  .type-option { padding: 20px 16px; }
+  
+  .form-actions { 
+    flex-direction: column; 
+  }
+  .form-actions .btn { width: 100%; justify-content: center; }
 }

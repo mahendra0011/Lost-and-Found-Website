@@ -182,3 +182,52 @@
 .empty-icon { font-size: 56px; display: block; margin-bottom: 16px; }
 .empty-state h3 { font-size: 22px; margin-bottom: 8px; }
 .empty-state p { color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .hero { padding: 48px 0 40px; }
+  
+  .hero-title { font-size: 36px; }
+  .hero-subtitle { font-size: 15px; margin-bottom: 28px; }
+  
+  .hero-stats {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 28px;
+    border-radius: 12px;
+  }
+  
+  .stat-num { font-size: 26px; }
+  
+  .stat-divider { 
+    width: 60px; 
+    height: 1px; 
+  }
+  
+  .filters-section { padding: 20px 0; }
+  
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .filter-label { display: none; }
+  
+  .filter-tabs { 
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .category-select {
+    width: 100%;
+  }
+  
+  .search-input { height: 48px; font-size: 16px; }
+  
+  .items-section { padding: 24px 0 60px; }
+  
+  .items-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

@@ -115,3 +115,10 @@
   color: var(--accent);
   font-weight: 600;
 }
+
+@media (max-width: 640px) {
+  .item-image-wrap { height: 160px; }
+  .item-body { padding: 14px; }
+  .item-title { font-size: 16px; }
+  .item-desc { font-size: 13px; -webkit-line-clamp: 2; }
+}

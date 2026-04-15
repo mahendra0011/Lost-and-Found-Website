@@ -203,6 +203,18 @@
 }
 
 @media (max-width: 768px) {
-  .detail-grid { grid-template-columns: 1fr; }
+  .detail-page { padding: 24px 0 60px; }
+  .back-link { margin-bottom: 20px; }
+  
+  .detail-grid { grid-template-columns: 1fr; gap: 28px; }
   .detail-image-wrap { position: static; }
+  .detail-image, .detail-image-placeholder { aspect-ratio: 16/10; }
+  
+  .detail-title { font-size: 26px; }
+  .detail-meta-list { padding: 18px; }
+  .meta-value { font-size: 14px; }
+  .contact-number { font-size: 20px; }
+  
+  .status-btns { flex-direction: column; }
+  .status-btn { width: 100%; text-align: center; }
 }

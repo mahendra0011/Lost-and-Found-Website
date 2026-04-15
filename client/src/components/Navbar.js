@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
@@ -6,10 +7,12 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
     navigate("/");
+    setMobileMenuOpen(false);
   };
 
   const isActive = (path) => location.pathname === path;
@@ -45,7 +48,63 @@ export default function Navbar() {
             </>
           )}
         </div>
+
+        <button 
+          className="mobile-menu-btn" 
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? "✕" : "☰"}
+        </button>
       </div>
+
+      {mobileMenuOpen && (
+        <div className="mobile-menu container">
+          <Link 
+            to="/" 
+            className={`nav-link ${isActive("/") ? "active" : ""}`}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Browse
+          </Link>
+          {user ? (
+            <>
+              <Link 
+                to="/post" 
+                className={`nav-link ${isActive("/post") ? "active" : ""}`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                + Post Item
+              </Link>
+              <Link 
+                to="/my-items" 
+                className={`nav-link ${isActive("/my-items") ? "active" : ""}`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                My Posts
+              </Link>
+              <button onClick={handleLogout} className="btn btn-ghost">Logout</button>
+            </>
+          ) : (
+            <>
+              <Link 
+                to="/login" 
+                className="btn btn-ghost"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Login
+              </Link>
+              <Link 
+                to="/register" 
+                className="btn btn-primary"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      )}
     </nav>
   );
 }
