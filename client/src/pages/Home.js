@@ -8,7 +8,7 @@ const CATEGORIES = ["all", "Electronics", "Wallet/Purse", "Keys", "Documents", "
 export default function Home() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({ type: "lost", category: "all", search: "", status: "open" });
+  const [filters, setFilters] = useState({ type: "all", category: "all", search: "", status: "open" });
 
   useEffect(() => {
     fetchItems();
