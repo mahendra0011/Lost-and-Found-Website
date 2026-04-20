@@ -54,7 +54,7 @@ export default function Register() {
               name="name"
               value={form.name}
               onChange={handleChange}
-              placeholder="Raj Kumar"
+              placeholder="Your full name"
               required
             />
           </div>
@@ -77,7 +77,7 @@ export default function Register() {
               name="phone"
               value={form.phone}
               onChange={handleChange}
-              placeholder="9876543210"
+              placeholder="Your phone number"
             />
           </div>
 
